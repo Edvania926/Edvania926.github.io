@@ -190,12 +190,35 @@
             <h2 class="font-poppins text-2xl sm:text-3xl text-slate-800 mb-3">Como você está se sentindo?</h2>
             <p class="text-elegantGray/90">Escolha uma opção para encontrar caminhos de cuidado e acolhimento.</p>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <button class="feeling-card reveal" type="button" aria-pressed="false"><span>😟</span><span>Ansiedade</span></button>
-            <button class="feeling-card reveal" type="button" aria-pressed="false"><span>😔</span><span>Tristeza</span></button>
-            <button class="feeling-card reveal" type="button" aria-pressed="false"><span>😰</span><span>Crise emocional</span></button>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button
+              class="feeling-card reveal"
+              type="button"
+              aria-pressed="false"
+              data-feeling-modal="tristeza"
+              aria-haspopup="dialog"
+            >
+              <span>😔</span><span>Tristeza</span>
+            </button>
+            <button
+              class="feeling-card reveal"
+              type="button"
+              aria-pressed="false"
+              data-feeling-modal="crise"
+              aria-haspopup="dialog"
+            >
+              <span>😰</span><span>Crise emocional</span>
+            </button>
             <button class="feeling-card reveal" type="button" aria-pressed="false" data-url="rotina.html"><span>🌱</span><span>Quero acompanhamento</span></button>
-            <button class="feeling-card reveal" type="button" aria-pressed="false" data-url="https://www.cvv.org.br/"><span>💬</span><span>Preciso conversar</span></button>
+            <button
+              id="feeling-preciso-conversar"
+              class="feeling-card reveal"
+              type="button"
+              aria-pressed="false"
+              data-url="https://www.cvv.org.br/"
+            >
+              <span>💬</span><span>Preciso conversar</span>
+            </button>
           </div>
         </section>
 
@@ -302,6 +325,73 @@
       </footer>
     </div>
 
+    <div id="feeling-modal-root" class="feeling-modal-root" hidden data-modal-root aria-hidden="true">
+      <div class="feeling-modal-backdrop" data-modal-dismiss tabindex="-1"></div>
+
+      <div
+        id="modal-tristeza"
+        class="feeling-modal-dialog feeling-modal-dialog--tristeza"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-tristeza-title"
+        hidden
+        data-modal-panel
+      >
+        <button type="button" class="feeling-modal-close" data-modal-close aria-label="Fechar janela">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="modal-tristeza-title" class="feeling-modal-title">Um momento para você</h2>
+        <p class="feeling-modal-text">
+          Sentir tristeza não é fraqueza — é uma resposta humana a perdas, cansaço ou sobrecarga. O que você
+          sente faz sentido neste momento, e merece espaço sem julgamento. Respire fundo: você pode ir devagar,
+          no seu tempo.
+        </p>
+        <div class="feeling-modal-block">
+          <button type="button" class="feeling-modal-btn feeling-modal-btn--secondary" id="frase-do-dia-btn">
+            Frase do dia
+          </button>
+          <p id="frase-do-dia-output" class="frase-do-dia-output" role="status" aria-live="polite"></p>
+        </div>
+        <p class="feeling-modal-hint">
+          <strong>Sugestão de autocuidado:</strong> beber um copo de água com calma ou ouvir uma música que
+          acalme você por alguns minutos.
+        </p>
+        <p class="feeling-modal-disclaimer">
+          Este é um recurso de apoio imediato e não substitui acompanhamento profissional.
+        </p>
+      </div>
+
+      <div
+        id="modal-crise"
+        class="feeling-modal-dialog feeling-modal-dialog--crise"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-crise-title"
+        hidden
+        data-modal-panel
+      >
+        <button type="button" class="feeling-modal-close" data-modal-close aria-label="Fechar janela">
+          <span aria-hidden="true">×</span>
+        </button>
+        <h2 id="modal-crise-title" class="feeling-modal-title">Você não está sozinho(a)</h2>
+        <p class="feeling-modal-lead feeling-modal-lead--crise">
+          Se você está em sofrimento intenso, apoio por telefone pode ajudar agora. Você importa.
+        </p>
+        <div class="feeling-modal-crise-actions">
+          <a class="feeling-modal-cvv" href="tel:188">LIGAR PARA O CVV (188)</a>
+          <button type="button" class="feeling-modal-btn feeling-modal-btn--ghost" id="btn-preciso-conversar-shortcut">
+            Ir para “Preciso conversar”
+          </button>
+        </div>
+        <p class="feeling-modal-emergency">
+          <strong>Se puder com segurança:</strong> procure um lugar arejado e lave o rosto com água fria.
+        </p>
+        <p class="feeling-modal-disclaimer">
+          Este é um recurso de apoio imediato e não substitui acompanhamento profissional.
+        </p>
+      </div>
+    </div>
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
       lucide.createIcons();
@@ -323,6 +413,110 @@
         observer.observe(el);
       });
 
+      var modalRoot = document.getElementById("feeling-modal-root");
+      var modalPanels = {
+        tristeza: document.getElementById("modal-tristeza"),
+        crise: document.getElementById("modal-crise")
+      };
+      var lastFocusedElement = null;
+
+      var frasesPositivas = [
+        "Hoje você pode ir no seu ritmo — um passo de cada vez já é suficiente.",
+        "Sua gentileza consigo mesma(o) também é um tipo de força.",
+        "Respirar, pausar e pedir ajuda são atos de coragem.",
+        "O que você sente é válido; você não precisa ‘provar’ que merece descanso.",
+        "Pequenos cuidados contam: água, luz, ar e uma voz amiga podem mudar o momento.",
+        "Você já atravessou dias difíceis antes — e pode buscar apoio de novo agora.",
+        "Permita-se um momento de acolhimento, sem cobrança de produtividade.",
+        "Pedir escuta não te diminui — te reconecta com o que importa."
+      ];
+
+      function shuffleFrase() {
+        var i = Math.floor(Math.random() * frasesPositivas.length);
+        return frasesPositivas[i];
+      }
+
+      function openFeelingModal(key) {
+        var panel = modalPanels[key];
+        if (!panel || !modalRoot) return;
+
+        lastFocusedElement = document.activeElement;
+        Object.keys(modalPanels).forEach(function (k) {
+          if (modalPanels[k]) modalPanels[k].hidden = true;
+        });
+
+        modalRoot.hidden = false;
+        modalRoot.setAttribute("aria-hidden", "false");
+        panel.hidden = false;
+        document.body.classList.add("feeling-modal-open");
+
+        var closeBtn = panel.querySelector("[data-modal-close]");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeFeelingModal() {
+        if (!modalRoot) return;
+
+        Object.keys(modalPanels).forEach(function (k) {
+          if (modalPanels[k]) modalPanels[k].hidden = true;
+        });
+        modalRoot.hidden = true;
+        modalRoot.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("feeling-modal-open");
+
+        var out = document.getElementById("frase-do-dia-output");
+        if (out) out.textContent = "";
+
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+        lastFocusedElement = null;
+      }
+
+      if (modalRoot) {
+        modalRoot.addEventListener("click", function (e) {
+          if (e.target.getAttribute("data-modal-dismiss") !== null) closeFeelingModal();
+        });
+
+        modalRoot.querySelectorAll("[data-modal-close]").forEach(function (btn) {
+          btn.addEventListener("click", closeFeelingModal);
+        });
+
+        modalRoot.querySelectorAll("[data-modal-panel]").forEach(function (panel) {
+          panel.addEventListener("click", function (e) {
+            e.stopPropagation();
+          });
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (!modalRoot || modalRoot.hidden) return;
+        closeFeelingModal();
+      });
+
+      var fraseBtn = document.getElementById("frase-do-dia-btn");
+      if (fraseBtn) {
+        fraseBtn.addEventListener("click", function () {
+          var out = document.getElementById("frase-do-dia-output");
+          if (out) out.textContent = shuffleFrase();
+        });
+      }
+
+      var precisoBtn = document.getElementById("btn-preciso-conversar-shortcut");
+      if (precisoBtn) {
+        precisoBtn.addEventListener("click", function () {
+          closeFeelingModal();
+          var target = document.getElementById("feeling-preciso-conversar");
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(function () {
+              target.focus({ preventScroll: true });
+            }, 320);
+          }
+        });
+      }
+
       var feelingButtons = document.querySelectorAll(".feeling-card");
       feelingButtons.forEach(function (button) {
         button.addEventListener("click", function () {
@@ -332,6 +526,12 @@
           });
           button.classList.add("is-selected");
           button.setAttribute("aria-pressed", "true");
+
+          var modalKey = button.getAttribute("data-feeling-modal");
+          if (modalKey && modalPanels[modalKey]) {
+            openFeelingModal(modalKey);
+            return;
+          }
 
           var destination = button.getAttribute("data-url");
           if (destination) {
