@@ -39,71 +39,153 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="accessibility.css" />
+    <link rel="stylesheet" href="dark-theme.css" />
+    <meta name="theme-color" content="#f8fafc" id="meta-theme-color" />
   </head>
-  <body class="font-inter text-elegantGray bg-iceWhite">
+  <body class="font-inter text-body-readable bg-iceWhite">
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+    <div id="sr-announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="min-h-screen page-gradient">
-      <header class="sticky top-0 z-50 backdrop-blur-md bg-white/75 border-b border-white/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
-          <a href="#inicio" class="flex items-center gap-3">
-            <span
-              class="w-10 h-10 rounded-2xl bg-gradient-to-br from-primaryBlue to-softLilac text-white flex items-center justify-center shadow-soft"
-              aria-hidden="true"
+      <header
+        class="landing-header sticky top-0 z-50 backdrop-blur-md bg-white/75 border-b border-white/60"
+        role="banner"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 header-inner-wrap">
+          <div class="header-site-grid">
+            <div class="header-site-grid__logo flex items-center gap-2 sm:gap-3 min-w-0">
+              <button
+                type="button"
+                id="nav-menu-btn"
+                class="nav-menu-btn shrink-0"
+                aria-expanded="false"
+                aria-controls="nav-primary"
+              >
+                <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+                Menu
+              </button>
+              <a
+                href="#inicio"
+                class="flex items-center gap-2 sm:gap-3 min-w-0 rounded-xl focus-visible:outline-offset-4"
+                aria-label="Apoio Fortaleza — página inicial"
+              >
+                <span
+                  class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-primaryBlue to-softLilac text-white flex items-center justify-center shadow-soft"
+                  aria-hidden="true"
+                >
+                  <i data-lucide="heart-handshake" class="w-5 h-5" aria-hidden="true"></i>
+                </span>
+                <span class="font-poppins text-lg sm:text-xl font-semibold text-slate-800 truncate"
+                  >Apoio Fortaleza</span
+                >
+              </a>
+            </div>
+
+            <nav
+              id="nav-primary"
+              class="site-nav-primary header-site-grid__nav text-sm font-medium"
+              aria-label="Navegação principal"
             >
-              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-            </span>
-            <span class="font-poppins text-xl font-semibold text-slate-800">Apoio Fortaleza</span>
-          </a>
+              <a href="#inicio" class="nav-link">Início</a>
+              <a href="#apoio-imediato" class="nav-link">Apoio imediato</a>
+              <a href="#atendimento" class="nav-link">Atendimento</a>
+              <a href="#recursos" class="nav-link">Recursos</a>
+              <a href="#contato" class="nav-link">Contato</a>
+            </nav>
 
-          <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Navegação principal">
-            <a href="#inicio" class="nav-link">Início</a>
-            <a href="#apoio-imediato" class="nav-link">Apoio imediato</a>
-            <a href="#atendimento" class="nav-link">Atendimento</a>
-            <a href="#recursos" class="nav-link">Recursos</a>
-            <a href="#contato" class="nav-link">Contato</a>
-          </nav>
-
-          <a
-            href="urgencia.html"
-            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-primaryBlue to-softLilac hover:scale-[1.02] transition-all duration-300 shadow-soft"
-          >
-            <i data-lucide="siren" class="w-4 h-4"></i>
-            Preciso de ajuda
-          </a>
+            <div class="header-site-grid__tools flex flex-wrap items-center justify-end gap-2 min-w-0">
+              <div
+                class="a11y-toolbar a11y-toolbar--compact shrink-0"
+                role="group"
+                aria-labelledby="a11y-toolbar-heading"
+              >
+                <span class="sr-only" id="a11y-toolbar-heading">Preferências de visualização e acessibilidade</span>
+                <span class="a11y-toolbar__cluster" title="Tamanho do texto">
+                  <button
+                    type="button"
+                    id="a11y-font-decrease"
+                    aria-label="Diminuir tamanho da fonte"
+                    title="Diminuir fonte"
+                  >
+                    −
+                  </button>
+                  <span id="a11y-font-status" class="a11y-font-step" aria-live="polite">A</span>
+                  <button
+                    type="button"
+                    id="a11y-font-increase"
+                    aria-label="Aumentar tamanho da fonte"
+                    title="Aumentar fonte"
+                  >
+                    +
+                  </button>
+                </span>
+                <span class="a11y-toolbar__sep" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  id="a11y-hc-toggle"
+                  aria-pressed="false"
+                  aria-label="Ativar ou desativar alto contraste"
+                  title="Alto contraste"
+                >
+                  Contr.
+                </button>
+                <button
+                  type="button"
+                  id="a11y-rm-toggle"
+                  aria-pressed="false"
+                  aria-label="Reduzir animações do site"
+                  title="Reduzir movimento e animações"
+                >
+                  Menos
+                </button>
+              </div>
+              <a
+                href="urgencia.html"
+                class="inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full px-4 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-gradient-to-r from-primaryBlue to-softLilac hover:scale-[1.02] transition-all duration-300 shadow-soft"
+                aria-label="Preciso de ajuda — abrir página de atendimento de urgência"
+              >
+                <i data-lucide="siren" class="w-4 h-4" aria-hidden="true"></i>
+                Preciso de ajuda
+              </a>
+            </div>
+          </div>
         </div>
       </header>
 
-      <main>
+      <main id="conteudo-principal" tabindex="-1">
         <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12">
           <div
-            class="grid lg:grid-cols-2 items-center gap-10 rounded-3xl p-6 sm:p-8 lg:p-12 bg-white/45 border border-white/70 backdrop-blur-xl shadow-soft reveal"
+            class="landing-hero-card grid lg:grid-cols-2 items-center gap-10 rounded-3xl p-6 sm:p-8 lg:p-12 bg-white/45 border border-white/70 backdrop-blur-xl shadow-soft reveal"
           >
             <div class="space-y-6">
               <span
-                class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 bg-softGreen/45 rounded-full px-4 py-1.5"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 bg-softGreen/45 rounded-full px-4 py-1.5"
               >
-                <i data-lucide="shield-heart" class="w-4 h-4"></i>
+                <i data-lucide="shield-heart" class="w-4 h-4" aria-hidden="true"></i>
                 Acolhimento seguro e humano
               </span>
               <h1 class="font-poppins text-3xl sm:text-4xl lg:text-5xl text-slate-800 leading-tight">
                 Você não precisa enfrentar tudo sozinho.
               </h1>
-              <p class="text-base sm:text-lg text-elegantGray/90 max-w-xl">
+              <p class="text-base sm:text-lg text-body-readable max-w-xl leading-relaxed">
                 Encontre apoio psicológico, atendimento emergencial e locais de acolhimento perto de
                 você.
               </p>
               <div class="flex flex-wrap gap-3 pt-2">
                 <a
                   href="#atendimento"
-                  class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-white bg-primaryBlue hover:bg-blue-500 transition-all duration-300 hover:-translate-y-0.5"
+                  class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[48px] font-semibold text-white bg-primaryBlue hover:bg-blue-600 transition-all duration-300 hover:-translate-y-0.5 interactive-lift"
+                  aria-label="Encontrar apoio — ir à seção tipos de atendimento"
                 >
-                  <i data-lucide="compass" class="w-4 h-4"></i>
+                  <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
                   Encontrar apoio
                 </a>
                 <a
                   href="urgencia.html"
-                  class="inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-slate-700 bg-white border border-slate-200 hover:border-primaryBlue/40 hover:text-primaryBlue transition-all duration-300"
+                  class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-[48px] font-semibold text-slate-800 bg-white border-2 border-slate-300 hover:border-primaryBlue hover:text-primaryBlue transition-all duration-300 interactive-lift"
+                  aria-label="Atendimento urgente — abrir página de urgência"
                 >
-                  <i data-lucide="triangle-alert" class="w-4 h-4"></i>
+                  <i data-lucide="triangle-alert" class="w-4 h-4" aria-hidden="true"></i>
                   Atendimento urgente
                 </a>
               </div>
@@ -113,9 +195,10 @@
               <div class="absolute -top-10 -left-8 w-28 h-28 bg-softLilac/50 rounded-full blur-2xl"></div>
               <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-softGreen/50 rounded-full blur-2xl"></div>
               <div
-                class="relative bg-white/65 border border-white rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-soft illustration-card"
+                class="landing-illustration-wrap relative bg-white/65 border border-white rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-soft illustration-card"
               >
-                <svg viewBox="0 0 340 250" class="w-full h-auto" role="img" aria-label="Ilustração de acolhimento e escuta psicológica">
+                <svg viewBox="0 0 340 250" class="w-full h-auto max-w-md mx-auto" role="img" aria-labelledby="hero-illustration-title">
+                  <title id="hero-illustration-title">Ilustração: duas pessoas em acolhimento, com coração no centro, representando escuta e apoio emocional.</title>
                   <defs>
                     <linearGradient id="bgAcolhe" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stop-color="#6EA8FE" stop-opacity="0.2" />
@@ -188,17 +271,18 @@
         <section id="apoio-imediato" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <div class="text-center mb-8 reveal">
             <h2 class="font-poppins text-2xl sm:text-3xl text-slate-800 mb-3">Como você está se sentindo?</h2>
-            <p class="text-elegantGray/90">Escolha uma opção para encontrar caminhos de cuidado e acolhimento.</p>
+            <p class="text-body-readable leading-relaxed">Escolha uma opção para encontrar caminhos de cuidado e acolhimento.</p>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" role="group" aria-label="Opções de como você está se sentindo">
             <button
               class="feeling-card reveal"
               type="button"
               aria-pressed="false"
               data-feeling-modal="tristeza"
               aria-haspopup="dialog"
+              aria-label="Estou com tristeza — abrir mensagem de apoio e frase do dia"
             >
-              <span>😔</span><span>Tristeza</span>
+              <span aria-hidden="true">😔</span><span>Tristeza</span>
             </button>
             <button
               class="feeling-card reveal"
@@ -206,18 +290,28 @@
               aria-pressed="false"
               data-feeling-modal="crise"
               aria-haspopup="dialog"
+              aria-label="Crise emocional — abrir apoio imediato e contato do CVV"
             >
-              <span>😰</span><span>Crise emocional</span>
+              <span aria-hidden="true">😰</span><span>Crise emocional</span>
             </button>
-            <button class="feeling-card reveal" type="button" aria-pressed="false" data-url="rotina.html"><span>🌱</span><span>Quero acompanhamento</span></button>
+            <button
+              class="feeling-card reveal"
+              type="button"
+              aria-pressed="false"
+              data-url="rotina.html"
+              aria-label="Quero acompanhamento — abrir página de atendimento de rotina"
+            >
+              <span aria-hidden="true">🌱</span><span>Quero acompanhamento</span>
+            </button>
             <button
               id="feeling-preciso-conversar"
               class="feeling-card reveal"
               type="button"
               aria-pressed="false"
               data-url="https://www.cvv.org.br/"
+              aria-label="Preciso conversar — abrir site do CVV em nova aba"
             >
-              <span>💬</span><span>Preciso conversar</span>
+              <span aria-hidden="true">💬</span><span>Preciso conversar</span>
             </button>
           </div>
         </section>
@@ -225,33 +319,41 @@
         <section id="atendimento" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           <div class="text-center mb-8 reveal">
             <h2 class="font-poppins text-2xl sm:text-3xl text-slate-800 mb-3">Tipos de atendimento</h2>
-            <p class="text-elegantGray/90">Selecione o tipo de apoio ideal para seu momento.</p>
+            <p class="text-body-readable leading-relaxed">Selecione o tipo de apoio ideal para seu momento.</p>
           </div>
           <div class="grid lg:grid-cols-2 gap-6">
-            <article class="service-card reveal">
+            <article class="service-card reveal" aria-labelledby="svc-urg-title">
               <div class="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="font-poppins text-xl text-slate-800">🆘 Atendimento de urgência</h3>
-                  <p class="text-elegantGray mt-2">
+                  <h3 id="svc-urg-title" class="font-poppins text-xl text-slate-800">🆘 Atendimento de urgência</h3>
+                  <p class="text-body-readable mt-2 leading-relaxed">
                     Para momentos de crise emocional intensa e necessidade de acolhimento imediato.
                   </p>
                 </div>
-                <i data-lucide="shield-alert" class="w-8 h-8 text-primaryBlue"></i>
+                <i data-lucide="shield-alert" class="w-8 h-8 text-primaryBlue shrink-0" aria-hidden="true"></i>
               </div>
-              <a href="urgencia.html" class="pill-btn bg-primaryBlue text-white hover:bg-blue-500">Acessar urgência</a>
+              <a
+                href="urgencia.html"
+                class="pill-btn min-h-[44px] px-5 bg-primaryBlue text-white hover:bg-blue-600 interactive-lift"
+                aria-label="Acessar página de atendimento de urgência"
+                >Acessar urgência</a>
             </article>
 
-            <article class="service-card reveal">
+            <article class="service-card reveal" aria-labelledby="svc-rot-title">
               <div class="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <h3 class="font-poppins text-xl text-slate-800">🌿 Atendimento de rotina</h3>
-                  <p class="text-elegantGray mt-2">
+                  <h3 id="svc-rot-title" class="font-poppins text-xl text-slate-800">🌿 Atendimento de rotina</h3>
+                  <p class="text-body-readable mt-2 leading-relaxed">
                     Acompanhamento psicológico contínuo, prevenção e cuidado emocional.
                   </p>
                 </div>
-                <i data-lucide="sprout" class="w-8 h-8 text-emerald-500"></i>
+                <i data-lucide="sprout" class="w-8 h-8 text-emerald-600 shrink-0" aria-hidden="true"></i>
               </div>
-              <a href="rotina.html" class="pill-btn bg-softGreen text-slate-800 hover:bg-emerald-300">
+              <a
+                href="rotina.html"
+                class="pill-btn min-h-[44px] px-5 bg-softGreen text-slate-900 hover:bg-emerald-300 interactive-lift"
+                aria-label="Acessar página de atendimento de rotina"
+              >
                 Acessar rotina
               </a>
             </article>
@@ -263,20 +365,58 @@
             <h2 class="font-poppins text-2xl sm:text-3xl text-slate-800 mb-3">Recursos rápidos</h2>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <a href="https://www.cvv.org.br/" target="_blank" rel="noopener noreferrer" class="resource-card reveal"><i data-lucide="phone-call"></i><span>CVV (Centro de Valorização da Vida)</span></a>
-            <a href="rotina.html?tipo=caps" class="resource-card reveal"><i data-lucide="map-pin"></i><span>CAPS próximos</span></a>
-            <a href="rotina.html?tipo=ubs" class="resource-card reveal"><i data-lucide="cross"></i><span>UBS de Fortaleza</span></a>
-            <a href="rotina.html?tipo=consultorio-rua" class="resource-card reveal"><i data-lucide="map"></i><span>Consultório na Rua</span></a>
-            <a href="urgencia.html?tipo=hospital" class="resource-card reveal"><i data-lucide="building-2"></i><span>Hospitais</span></a>
-            <a href="rotina.html?tipo=atencao-primaria" class="resource-card reveal"><i data-lucide="stethoscope"></i><span>Atenção primária</span></a>
-            <a href="urgencia.html" class="resource-card reveal"><i data-lucide="contact-round"></i><span>Telefones úteis</span></a>
-            <a href="tel:192" class="resource-card reveal"><i data-lucide="siren"></i><span>Emergência 192</span></a>
-            <a href="rotina.html?tipo=universidade" class="resource-card reveal"><i data-lucide="graduation-cap"></i><span>Apoio psicológico em universidades</span></a>
-            <a href="rotina.html?tipo=convivencia-cultura" class="resource-card reveal"><i data-lucide="palette"></i><span>Convivência e cultura</span></a>
+            <a
+              href="https://www.cvv.org.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resource-card reveal interactive-lift"
+              aria-label="CVV — Centro de Valorização da Vida. Abre em nova aba."
+              ><i data-lucide="phone-call" aria-hidden="true"></i><span>CVV (Centro de Valorização da Vida)</span></a>
+            <a
+              href="tel:192"
+              class="resource-card reveal interactive-lift"
+              aria-label="Ligar para emergência 192 SAMU"
+              ><i data-lucide="siren" aria-hidden="true"></i><span>Emergência 192</span></a>
+            <a
+              href="urgencia.html?tipo=hospital"
+              class="resource-card reveal interactive-lift"
+              aria-label="Hospitais de urgência em Fortaleza"
+              ><i data-lucide="building-2" aria-hidden="true"></i><span>Hospitais</span></a>
+            <a
+              href="rotina.html?tipo=caps"
+              class="resource-card reveal interactive-lift"
+              aria-label="Buscar CAPS próximos em Fortaleza"
+              ><i data-lucide="map-pin" aria-hidden="true"></i><span>CAPS próximos</span></a>
+            <a
+              href="rotina.html?tipo=ubs"
+              class="resource-card reveal interactive-lift"
+              aria-label="UBS de Fortaleza — atendimento de rotina"
+              ><i data-lucide="cross" aria-hidden="true"></i><span>UBS de Fortaleza</span></a>
+            <a
+              href="rotina.html?tipo=consultorio-rua"
+              class="resource-card reveal interactive-lift"
+              aria-label="Consultório na Rua"
+              ><i data-lucide="map" aria-hidden="true"></i><span>Consultório na Rua</span></a>
+            <a
+              href="rotina.html?tipo=atencao-primaria"
+              class="resource-card reveal interactive-lift"
+              aria-label="Atenção primária em saúde mental"
+              ><i data-lucide="stethoscope" aria-hidden="true"></i><span>Atenção primária</span></a>
+            <a
+              href="rotina.html?tipo=universidade"
+              class="resource-card reveal interactive-lift"
+              aria-label="Apoio psicológico em universidades"
+              ><i data-lucide="graduation-cap" aria-hidden="true"></i><span>Apoio psicológico em universidades</span></a>
+            <a
+              href="rotina.html?tipo=convivencia-cultura"
+              class="resource-card reveal interactive-lift"
+              aria-label="Convivência e cultura em saúde mental"
+              ><i data-lucide="palette" aria-hidden="true"></i><span>Convivência e cultura</span></a>
           </div>
         </section>
 
-        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <section id="mensagens-acolhimento" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14" aria-labelledby="mensagens-acolhimento-title">
+          <h2 id="mensagens-acolhimento-title" class="sr-only">Mensagens de acolhimento</h2>
           <div class="grid md:grid-cols-3 gap-4">
             <blockquote class="quote-card reveal">“Pedir ajuda é um ato de coragem.”</blockquote>
             <blockquote class="quote-card reveal">“Você merece cuidado.”</blockquote>
@@ -285,39 +425,43 @@
         </section>
       </main>
 
-      <footer id="contato" class="border-t border-white/70 bg-white/60 backdrop-blur-sm mt-8">
+      <footer
+        id="contato"
+        class="landing-footer border-t border-white/70 bg-white/60 backdrop-blur-sm mt-8"
+        role="contentinfo"
+      >
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
           <div class="grid md:grid-cols-3 gap-8">
             <div>
               <h3 class="font-poppins text-lg text-slate-800 mb-3">Apoio Fortaleza</h3>
-              <p class="text-sm text-elegantGray">
+              <p class="text-sm text-body-readable leading-relaxed">
                 Plataforma informativa para acesso rápido a recursos de saúde mental em Fortaleza.
               </p>
             </div>
-            <div>
-              <h4 class="font-semibold text-slate-700 mb-3">Links úteis</h4>
+            <nav class="min-w-0" aria-label="Links úteis do rodapé">
+              <h3 class="font-semibold text-slate-800 mb-3 text-base">Links úteis</h3>
               <ul class="space-y-2 text-sm">
                 <li><a href="#inicio" class="footer-link">Início</a></li>
                 <li><a href="urgencia.html" class="footer-link">Apoio imediato</a></li>
                 <li><a href="rotina.html" class="footer-link">Atendimento</a></li>
                 <li><a href="#recursos" class="footer-link">Recursos</a></li>
               </ul>
-            </div>
+            </nav>
             <div>
-              <h4 class="font-semibold text-slate-700 mb-3">Contato</h4>
-              <ul class="space-y-2 text-sm text-elegantGray">
-                <li>Email: contato@apoiofortaleza.com.br</li>
-                <li>Emergência: <a href="tel:192" class="footer-link">192 (SAMU)</a></li>
-                <li>CVV: <a href="tel:188" class="footer-link">188</a></li>
+              <h3 class="font-semibold text-slate-800 mb-3 text-base">Contato</h3>
+              <ul class="space-y-2 text-sm text-body-readable">
+                <li>Email: <a href="mailto:contato@apoiofortaleza.com.br" class="footer-link">contato@apoiofortaleza.com.br</a></li>
+                <li>Emergência: <a href="tel:192" class="footer-link" aria-label="Ligar para SAMU 192">192 (SAMU)</a></li>
+                <li>CVV: <a href="tel:188" class="footer-link" aria-label="Ligar para CVV 188">188</a></li>
               </ul>
               <div class="flex items-center gap-3 mt-4">
-                <a href="#" aria-label="Instagram" class="social-link"><i data-lucide="instagram"></i></a>
-                <a href="#" aria-label="Facebook" class="social-link"><i data-lucide="facebook"></i></a>
-                <a href="#" aria-label="LinkedIn" class="social-link"><i data-lucide="linkedin"></i></a>
+                <a href="#" class="social-link" aria-label="Instagram (link em breve)"><i data-lucide="instagram" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="Facebook (link em breve)"><i data-lucide="facebook" aria-hidden="true"></i></a>
+                <a href="#" class="social-link" aria-label="LinkedIn (link em breve)"><i data-lucide="linkedin" aria-hidden="true"></i></a>
               </div>
             </div>
           </div>
-          <div class="mt-8 pt-6 border-t border-slate-200/70 text-sm text-elegantGray">
+          <div class="mt-8 pt-6 border-t border-slate-200/70 text-sm text-body-readable">
             <p>Este site possui caráter informativo e não substitui atendimento profissional.</p>
             <p class="mt-1">© <span id="year"></span> Apoio Fortaleza. Todos os direitos reservados.</p>
           </div>
@@ -347,7 +491,12 @@
           no seu tempo.
         </p>
         <div class="feeling-modal-block">
-          <button type="button" class="feeling-modal-btn feeling-modal-btn--secondary" id="frase-do-dia-btn">
+          <button
+            type="button"
+            class="feeling-modal-btn feeling-modal-btn--secondary"
+            id="frase-do-dia-btn"
+            aria-label="Gerar uma frase positiva do dia"
+          >
             Frase do dia
           </button>
           <p id="frase-do-dia-output" class="frase-do-dia-output" role="status" aria-live="polite"></p>
@@ -378,8 +527,13 @@
           Se você está em sofrimento intenso, apoio por telefone pode ajudar agora. Você importa.
         </p>
         <div class="feeling-modal-crise-actions">
-          <a class="feeling-modal-cvv" href="tel:188">LIGAR PARA O CVV (188)</a>
-          <button type="button" class="feeling-modal-btn feeling-modal-btn--ghost" id="btn-preciso-conversar-shortcut">
+          <a class="feeling-modal-cvv" href="tel:188" aria-label="Ligar para o CVV, discagem 188">LIGAR PARA O CVV (188)</a>
+          <button
+            type="button"
+            class="feeling-modal-btn feeling-modal-btn--ghost"
+            id="btn-preciso-conversar-shortcut"
+            aria-label="Fechar e ir ao botão Preciso conversar na página"
+          >
             Ir para “Preciso conversar”
           </button>
         </div>
@@ -392,6 +546,19 @@
       </div>
     </div>
 
+    <button
+      type="button"
+      id="theme-toggle-fab"
+      class="theme-toggle-fab"
+      aria-pressed="false"
+      aria-label="Ativar modo escuro para reduzir o brilho da tela"
+      title="Modo escuro (menos brilho)"
+    >
+      <span class="theme-toggle-fab__emoji" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-fab__label">Escuro</span>
+    </button>
+
+    <script src="accessibility.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
       lucide.createIcons();
@@ -452,6 +619,14 @@
 
         var closeBtn = panel.querySelector("[data-modal-close]");
         if (closeBtn) closeBtn.focus();
+
+        if (window.ApoioA11y) {
+          if (key === "tristeza") {
+            window.ApoioA11y.announce("Janela aberta: Um momento para você.");
+          } else if (key === "crise") {
+            window.ApoioA11y.announce("Janela aberta: apoio em crise emocional. Você pode ligar para o CVV pelo número 188.");
+          }
+        }
       }
 
       function closeFeelingModal() {
@@ -499,7 +674,10 @@
       if (fraseBtn) {
         fraseBtn.addEventListener("click", function () {
           var out = document.getElementById("frase-do-dia-output");
-          if (out) out.textContent = shuffleFrase();
+          if (out) {
+            out.textContent = shuffleFrase();
+            if (window.ApoioA11y) window.ApoioA11y.announce(out.textContent);
+          }
         });
       }
 
@@ -537,6 +715,9 @@
           if (destination) {
             var isExternal = destination.indexOf("http") === 0;
             if (isExternal) {
+              if (window.ApoioA11y) {
+                window.ApoioA11y.announce("Abrindo o site do CVV em uma nova aba do navegador.");
+              }
               window.open(destination, "_blank", "noopener,noreferrer");
             } else {
               window.location.href = destination;

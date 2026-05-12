@@ -564,16 +564,16 @@
         '<div class="map-actions">' +
         '<a class="map-link" href="' +
         buildMapUrl(entry.unit.address) +
-        '" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>' +
+        '" target="_blank" rel="noopener noreferrer" aria-label="Abrir endereço no mapa em nova aba">Abrir no mapa</a>' +
         (originText
           ? '<a class="map-link" href="' +
             buildRouteUrl(originText, entry.unit.address) +
-            '" target="_blank" rel="noopener noreferrer">Traçar rota</a>'
+            '" target="_blank" rel="noopener noreferrer" aria-label="Traçar rota até a unidade em nova aba">Traçar rota</a>'
           : "") +
         (hasWhatsapp
           ? '<a class="map-link whatsapp-link" href="' +
             buildWhatsAppUrl(entry.unit.whatsapp) +
-            '" target="_blank" rel="noopener noreferrer">WhatsApp da unidade</a>'
+            '" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa no WhatsApp da unidade em nova aba">WhatsApp da unidade</a>'
           : '<span class="map-link whatsapp-missing">WhatsApp não informado</span>') +
         "</div>";
       resultsList.appendChild(li);
@@ -589,6 +589,7 @@
       ""
     );
     if (statusMessage) {
+      statusMessage.classList.remove("form-error");
       if (requestedFilter && filteredUnits.length === 0) {
         statusMessage.textContent = "Nenhuma unidade encontrada para este recurso no momento.";
       } else if (requestedFilter) {
@@ -598,19 +599,40 @@
         statusMessage.textContent = "Digite bairro ou CEP para ordenar por proximidade.";
       }
     }
+    if (cepInput) cepInput.removeAttribute("aria-invalid");
   }
 
   function handleSearch(event) {
     event.preventDefault();
+    var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+    var submitLabel = submitBtn ? submitBtn.textContent : "";
+    var startTime = Date.now();
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      submitBtn.textContent = "Buscando…";
+    }
+
     var bairro = bairroInput ? bairroInput.value : "";
     var cep = cepInput ? cepInput.value : "";
-    var hasFilter = normalizeText(bairro) || onlyDigits(cep);
+    var cepDigits = onlyDigits(cep);
+    var hasFilter = normalizeText(bairro) || cepDigits.length > 0;
     var originText = buildOriginText(bairro, cep);
+
+    if (cepInput) {
+      if (cepDigits.length > 0 && cepDigits.length < 8) {
+        cepInput.setAttribute("aria-invalid", "true");
+      } else {
+        cepInput.removeAttribute("aria-invalid");
+      }
+    }
 
     var rankedUnits = getRankedUnits(bairro, cep, filteredUnits);
     renderUnits(rankedUnits, Boolean(hasFilter), originText);
 
     if (statusMessage) {
+      statusMessage.classList.remove("form-error");
       if (requestedFilter && filteredUnits.length === 0) {
         statusMessage.textContent = "Nenhuma unidade encontrada para este recurso no momento.";
       } else if (!hasFilter) {
@@ -618,11 +640,29 @@
           ? "Mostrando: " + filterLabels[requestedFilter] + ". Informe bairro ou CEP para refinar."
           : "Mostrando todas as unidades. Informe bairro ou CEP para refinar.";
       } else {
-        statusMessage.textContent = requestedFilter
+        var baseMsg = requestedFilter
           ? "Lista de " + filterLabels[requestedFilter] + " ordenada pela localidade mais próxima."
           : "Lista ordenada pela localidade mais próxima da sua busca.";
+        if (cepDigits.length > 0 && cepDigits.length < 8) {
+          statusMessage.textContent =
+            "CEP incompleto: use 8 dígitos para melhor precisão, ou apague o CEP e use só o bairro. " + baseMsg;
+          statusMessage.classList.add("form-error");
+        } else {
+          statusMessage.textContent = baseMsg;
+        }
       }
     }
+
+    var minMs = 220;
+    var elapsed = Date.now() - startTime;
+    var wait = Math.max(0, minMs - elapsed);
+    setTimeout(function () {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
+        submitBtn.textContent = submitLabel;
+      }
+    }, wait);
   }
 
   if (form) form.addEventListener("submit", handleSearch);

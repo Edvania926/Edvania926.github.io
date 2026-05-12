@@ -7,43 +7,111 @@
       name="description"
       content="Endereços de atendimento psicológico de rotina com busca por bairro e CEP."
     />
-    <title>Atendimento de Rotina</title>
+    <title>Atendimento de Rotina — Apoio Fortaleza</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="accessibility.css" />
+    <link rel="stylesheet" href="dark-theme.css" />
+    <meta name="theme-color" content="#f8fafc" id="meta-theme-color" />
   </head>
   <body data-page="rotina">
-    <header class="site-header">
-      <div class="wrap">
-        <h1 class="site-title">Atendimento de Rotina</h1>
-        <p class="site-tagline">
-          Escolha uma unidade para acompanhamento psicológico regular, incluindo CAPS e opções em
-          universidades.
-        </p>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+    <div id="sr-announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="site-header" role="banner">
+      <div class="wrap inner-page-header">
+        <div class="inner-page-header__row">
+          <div>
+            <h1 class="site-title">Atendimento de Rotina</h1>
+            <p class="site-tagline">
+              Escolha uma unidade para acompanhamento psicológico regular, incluindo CAPS e opções em
+              universidades.
+            </p>
+          </div>
+          <div class="a11y-toolbar a11y-toolbar--compact inner-a11y-toolbar" role="group" aria-labelledby="a11y-toolbar-heading">
+            <span class="sr-only" id="a11y-toolbar-heading">Preferências de visualização e acessibilidade</span>
+            <span class="a11y-toolbar__cluster" title="Tamanho do texto">
+              <button type="button" id="a11y-font-decrease" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">−</button>
+              <span id="a11y-font-status" class="a11y-font-step" aria-live="polite">A</span>
+              <button type="button" id="a11y-font-increase" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">+</button>
+            </span>
+            <span class="a11y-toolbar__sep" aria-hidden="true"></span>
+            <button type="button" id="a11y-hc-toggle" aria-pressed="false" aria-label="Ativar ou desativar alto contraste" title="Alto contraste">Contr.</button>
+            <button type="button" id="a11y-rm-toggle" aria-pressed="false" aria-label="Reduzir animações do site" title="Reduzir movimento e animações">Menos</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <a class="back-link" href="index.html">Voltar para início</a>
+    <main id="conteudo-principal" class="wrap" tabindex="-1">
+      <nav aria-label="Navegação secundária">
+        <a class="back-link" href="index.html" aria-label="Voltar para a página inicial do Apoio Fortaleza"
+          >← Voltar para início</a>
+      </nav>
 
-      <section class="card">
-        <h2>Buscar unidade mais próxima</h2>
-        <form id="search-form" class="search-form" novalidate>
+      <section class="card interactive-card" aria-labelledby="busca-title">
+        <h2 id="busca-title">Buscar unidade mais próxima</h2>
+        <p id="form-hint-rotina" class="hint">
+          Informe <strong>bairro</strong> ou <strong>CEP</strong> (8 dígitos) para ordenar os endereços pela
+          proximidade. Os campos são opcionais; você pode buscar com um deles ou com os dois.
+        </p>
+        <form id="search-form" class="search-form" novalidate aria-describedby="form-hint-rotina">
           <label for="bairro">Bairro</label>
-          <input id="bairro" name="bairro" type="text" placeholder="Ex.: Aldeota" />
+          <input
+            id="bairro"
+            name="bairro"
+            type="text"
+            placeholder="Ex.: Aldeota"
+            autocomplete="address-level3"
+            aria-describedby="form-hint-rotina"
+          />
 
           <label for="cep">CEP</label>
-          <input id="cep" name="cep" type="text" inputmode="numeric" placeholder="Ex.: 60160-081" />
+          <input
+            id="cep"
+            name="cep"
+            type="text"
+            inputmode="numeric"
+            placeholder="Ex.: 60160-081"
+            autocomplete="postal-code"
+            aria-describedby="form-hint-rotina"
+            maxlength="12"
+          />
 
-          <button class="btn btn-secondary" type="submit">Encontrar local mais próximo</button>
+          <button class="btn btn-secondary btn-submit-wide" type="submit" aria-label="Encontrar unidade mais próxima">
+            Encontrar local mais próximo
+          </button>
         </form>
-        <p id="status-message" class="hint"></p>
+        <p id="status-message" class="hint" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card">
-        <h2>Endereços</h2>
+      <section class="card interactive-card" aria-labelledby="resultados-title">
+        <h2 id="resultados-title">Endereços</h2>
+        <p class="hint">Cada resultado inclui link para abrir no mapa e traçar rota quando o endereço de partida estiver preenchido.</p>
         <ul id="results-list" class="result-list"></ul>
       </section>
     </main>
 
+    <footer class="site-footer wrap" role="contentinfo">
+      <p class="footer-note">
+        <a href="index.html">Apoio Fortaleza</a> — informações de apoio em saúde mental. Em emergência, ligue
+        <a href="tel:192" aria-label="Ligar SAMU 192">192</a> ou
+        <a href="tel:188" aria-label="Ligar CVV 188">188</a>.
+      </p>
+    </footer>
+
+    <button
+      type="button"
+      id="theme-toggle-fab"
+      class="theme-toggle-fab"
+      aria-pressed="false"
+      aria-label="Ativar modo escuro para reduzir o brilho da tela"
+      title="Modo escuro (menos brilho)"
+    >
+      <span class="theme-toggle-fab__emoji" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-fab__label">Escuro</span>
+    </button>
+
+    <script src="accessibility.js"></script>
     <script src="main.js" defer></script>
   </body>
 </html>

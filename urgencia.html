@@ -7,45 +7,116 @@
       name="description"
       content="Endereços de atendimento psicológico de urgência com busca por bairro e CEP."
     />
-    <title>Atendimento de Urgência</title>
+    <title>Atendimento de Urgência — Apoio Fortaleza</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="accessibility.css" />
+    <link rel="stylesheet" href="dark-theme.css" />
+    <meta name="theme-color" content="#f8fafc" id="meta-theme-color" />
   </head>
   <body data-page="urgencia">
-    <header class="site-header">
-      <div class="wrap">
-        <h1 class="site-title">Atendimento de Urgência</h1>
-        <p class="site-tagline">Encontre rapidamente a unidade de urgência mais próxima.</p>
+    <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+    <div id="sr-announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="site-header" role="banner">
+      <div class="wrap inner-page-header">
+        <div class="inner-page-header__row">
+          <div>
+            <h1 class="site-title">Atendimento de Urgência</h1>
+            <p class="site-tagline">Encontre rapidamente a unidade de urgência mais próxima.</p>
+          </div>
+          <div class="a11y-toolbar a11y-toolbar--compact inner-a11y-toolbar" role="group" aria-labelledby="a11y-toolbar-heading">
+            <span class="sr-only" id="a11y-toolbar-heading">Preferências de visualização e acessibilidade</span>
+            <span class="a11y-toolbar__cluster" title="Tamanho do texto">
+              <button type="button" id="a11y-font-decrease" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">−</button>
+              <span id="a11y-font-status" class="a11y-font-step" aria-live="polite">A</span>
+              <button type="button" id="a11y-font-increase" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">+</button>
+            </span>
+            <span class="a11y-toolbar__sep" aria-hidden="true"></span>
+            <button type="button" id="a11y-hc-toggle" aria-pressed="false" aria-label="Ativar ou desativar alto contraste" title="Alto contraste">Contr.</button>
+            <button type="button" id="a11y-rm-toggle" aria-pressed="false" aria-label="Reduzir animações do site" title="Reduzir movimento e animações">Menos</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main class="wrap">
-      <a class="back-link" href="index.html">Voltar para início</a>
+    <main id="conteudo-principal" class="wrap" tabindex="-1">
+      <nav aria-label="Navegação secundária">
+        <a class="back-link" href="index.html" aria-label="Voltar para a página inicial do Apoio Fortaleza"
+          >← Voltar para início</a>
+      </nav>
 
-      <section class="card warning-card">
-        <h2>Em situação grave agora</h2>
-        <p>Ligue <strong>188 (CVV)</strong> para apoio emocional e <strong>192 (SAMU)</strong> para emergência.</p>
+      <section class="card warning-card interactive-card" role="alert" aria-labelledby="aviso-grave-title">
+        <h2 id="aviso-grave-title">Em situação grave agora</h2>
+        <p>
+          Ligue <a href="tel:188" class="emergency-tel" aria-label="Ligar para CVV 188">188 (CVV)</a> para apoio
+          emocional e
+          <a href="tel:192" class="emergency-tel" aria-label="Ligar para SAMU 192">192 (SAMU)</a> para emergência
+          médica.
+        </p>
       </section>
 
-      <section class="card">
-        <h2>Buscar unidade mais próxima</h2>
-        <form id="search-form" class="search-form" novalidate>
+      <section class="card interactive-card" aria-labelledby="busca-urg-title">
+        <h2 id="busca-urg-title">Buscar unidade mais próxima</h2>
+        <p id="form-hint-urgencia" class="hint">
+          Use <strong>bairro</strong> ou <strong>CEP completo</strong> (8 dígitos) para ordenar por proximidade.
+        </p>
+        <form id="search-form" class="search-form" novalidate aria-describedby="form-hint-urgencia">
           <label for="bairro">Bairro</label>
-          <input id="bairro" name="bairro" type="text" placeholder="Ex.: Benfica" />
+          <input
+            id="bairro"
+            name="bairro"
+            type="text"
+            placeholder="Ex.: Benfica"
+            autocomplete="address-level3"
+            aria-describedby="form-hint-urgencia"
+          />
 
           <label for="cep">CEP</label>
-          <input id="cep" name="cep" type="text" inputmode="numeric" placeholder="Ex.: 60020-180" />
+          <input
+            id="cep"
+            name="cep"
+            type="text"
+            inputmode="numeric"
+            placeholder="Ex.: 60020-180"
+            autocomplete="postal-code"
+            aria-describedby="form-hint-urgencia"
+            maxlength="12"
+          />
 
-          <button class="btn btn-danger" type="submit">Encontrar local mais próximo</button>
+          <button class="btn btn-danger btn-submit-wide" type="submit" aria-label="Encontrar unidade de urgência mais próxima">
+            Encontrar local mais próximo
+          </button>
         </form>
-        <p id="status-message" class="hint"></p>
+        <p id="status-message" class="hint" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="card">
-        <h2>Endereços</h2>
+      <section class="card interactive-card" aria-labelledby="enderecos-urg-title">
+        <h2 id="enderecos-urg-title">Endereços</h2>
+        <p class="hint">Links abrem em nova aba no serviço de mapas.</p>
         <ul id="results-list" class="result-list"></ul>
       </section>
     </main>
 
+    <footer class="site-footer wrap" role="contentinfo">
+      <p class="footer-note">
+        <a href="index.html">Apoio Fortaleza</a> — em crise, procure apoio profissional. CVV:
+        <a href="tel:188" aria-label="Ligar CVV 188">188</a>.
+      </p>
+    </footer>
+
+    <button
+      type="button"
+      id="theme-toggle-fab"
+      class="theme-toggle-fab"
+      aria-pressed="false"
+      aria-label="Ativar modo escuro para reduzir o brilho da tela"
+      title="Modo escuro (menos brilho)"
+    >
+      <span class="theme-toggle-fab__emoji" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-fab__label">Escuro</span>
+    </button>
+
+    <script src="accessibility.js"></script>
     <script src="main.js" defer></script>
   </body>
 </html>
