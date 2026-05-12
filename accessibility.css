@@ -182,6 +182,46 @@ input:focus-visible,
   }
 }
 
+/* Barra de acessibilidade — telas pequenas (uma ou duas linhas centradas) */
+@media (max-width: 767px) {
+  .a11y-toolbar {
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    column-gap: 0.2rem;
+    padding: 0.32rem 0.42rem;
+    box-sizing: border-box;
+  }
+
+  .a11y-toolbar__cluster {
+    flex-shrink: 0;
+  }
+
+  .a11y-toolbar > button {
+    min-height: 2.25rem;
+    min-width: 2.5rem;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.4rem;
+  }
+
+  .a11y-toolbar__cluster button {
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+  }
+
+  .a11y-font-step {
+    min-width: 1.5rem;
+    font-size: 0.68rem;
+  }
+
+  .inner-a11y-toolbar {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    justify-content: center;
+  }
+}
+
 /* —— Tamanho da fonte (html[data-a11y-font]) —— */
 html[data-a11y-font="1"] {
   font-size: 106.25%;
@@ -365,8 +405,8 @@ html[data-a11y-high-contrast="true"] .hint.form-error {
 .site-nav-primary {
   display: none;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.85rem 1rem;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
   background: rgba(255, 255, 255, 0.98);
   border: 1px solid rgba(203, 213, 225, 0.9);
   border-radius: 16px;
@@ -379,8 +419,11 @@ html[data-a11y-high-contrast="true"] .hint.form-error {
 }
 
 .site-nav-primary .nav-link {
-  padding: 0.65rem 0.5rem;
+  padding: 0.7rem 0.6rem;
   border-radius: 10px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .site-nav-primary .nav-link:hover {
